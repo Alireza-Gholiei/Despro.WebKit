@@ -9,7 +9,7 @@
 	"publishConfig": {
 		"access": "public"
 	},
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"type": "module",
 	"sideEffects": false,
 	"files": [
@@ -39,6 +39,14 @@
 		"./auth/actions": {
 			"types": "./dist/auth/token.server.d.ts",
 			"default": "./dist/auth/token.server.js"
+		},
+		"./auth/jwt": {
+			"types": "./dist/auth/jwt.service.d.ts",
+			"default": "./dist/auth/jwt.service.js"
+		},
+		"./auth/config": {
+			"types": "./dist/auth/config.d.ts",
+			"default": "./dist/auth/config.js"
 		},
 		"./ui": {
 			"types": "./dist/ui/index.d.ts",
