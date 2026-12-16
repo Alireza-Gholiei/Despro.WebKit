@@ -1,0 +1,41 @@
+import "server-only";
+import { getRefreshEndpoint, getSsoUrl } from "./sso-endpoint.js";
+import { DEFAULT_REFRESH_EXPIRE_DAYS } from "./config.js";
+
+export type RefreshedTokens = { AccessToken: string; RefreshToken: string; ExpireRefreshToken: number };
+
+const pending = new Map<string, Promise<RefreshedTokens | null>>();
+
+async function refresh(refreshToken: string): Promise<RefreshedTokens | null> {
+	if (!getSsoUrl()) return null;
+	try {
+		const response = await fetch(getRefreshEndpoint(), {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			cache: "no-store",
+			redirect: "error",
+			signal: AbortSignal.timeout(8000),
+			body: JSON.stringify({ RefreshToken: refreshToken }),
+		});
+		if (!response.ok) return null;
+		const body = await response.json();
+		const data = body?.Data;
+		if (!body.IsSuccess || !data?.AccessToken || !data.RefreshToken || data.TokenExpire) return null;
+		return {
+			AccessToken: data.AccessToken,
+			RefreshToken: data.RefreshToken,
+			ExpireRefreshToken: data.ExpireRefreshToken ?? DEFAULT_REFRESH_EXPIRE_DAYS,
+		};
+	} catch {
+		return null;
+	}
+}
+
+/** رفرش session با dedupe: چند درخواست هم‌زمان با یک refresh token فقط یک بار به SSO می‌روند */
+export function refreshSession(token: string): Promise<RefreshedTokens | null> {
+	const running = pending.get(token);
+	if (running) return running;
+	const job = refresh(token).finally(() => pending.delete(token));
+	pending.set(token, job);
+	return job;
+}

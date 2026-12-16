@@ -1,0 +1,98 @@
+{
+  "name": "@despro/web-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./http": {
+      "types": "./dist/http/index.d.ts",
+      "default": "./dist/http/index.js"
+    },
+    "./auth": {
+      "types": "./dist/auth/index.d.ts",
+      "default": "./dist/auth/index.js"
+    },
+    "./auth/client": {
+      "types": "./dist/auth/client.d.ts",
+      "default": "./dist/auth/client.js"
+    },
+    "./auth/server": {
+      "types": "./dist/auth/server.d.ts",
+      "default": "./dist/auth/server.js"
+    },
+    "./auth/actions": {
+      "types": "./dist/auth/token.server.d.ts",
+      "default": "./dist/auth/token.server.js"
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "default": "./dist/ui/index.js"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "default": "./dist/components/index.js"
+    },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "default": "./dist/hooks/index.js"
+    },
+    "./seo": {
+      "types": "./dist/seo/index.d.ts",
+      "default": "./dist/seo/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "axios": "^1.0.0",
+    "clsx": "*",
+    "framer-motion": "*",
+    "lucide-react": "*",
+    "next": ">=15",
+    "react": ">=18",
+    "react-date-object": "*",
+    "react-dom": ">=18",
+    "react-hook-form": "*",
+    "react-multi-date-picker": "*",
+    "tailwind-merge": "*",
+    "zod": "*"
+  },
+  "dependencies": {
+    "js-cookie": "^3.0.5",
+    "server-only": "^0.0.1"
+  },
+  "description": "Shared web utilities, UI and auth helpers for Next.js projects",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@types/js-cookie": "^3.0.6",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "axios": "^1.22.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.2",
+    "lucide-react": "^1.92.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-date-object": "^2.1.9",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-multi-date-picker": "^4.5.2",
+    "tailwind-merge": "^3.7.3",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}

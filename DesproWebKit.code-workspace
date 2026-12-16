@@ -1,0 +1,39 @@
+{
+	"folders": [
+		{
+			"path": "presentation.view"
+		}
+    ],
+    "settings": {
+		"color-highlight.hslWithNoFunctionLanguages": [
+			"*"
+		],
+		"files.exclude": {
+			"**/.editorconfig": true,
+			"**/.gitignore": true,
+			"**/.next": true,
+			"**/.vscode": true,
+			"**/certificates": true,
+			"**/node_modules": true,
+			"**/obj": true,
+			"**/presentation.view.esproj": true,
+			"**/presentation.view.esproj.user": true,
+			"**/publish": true,
+			"**/publish.zip": true
+		},
+		"explorer.excludeGitIgnore": false,
+		"search.exclude": {
+			"**/.editorconfig": true,
+			"**/.gitignore": true,
+			"**/.next": true,
+			"**/.vscode": true,
+			"**/certificates": true,
+			"**/node_modules": true,
+			"**/obj": true,
+			"**/presentation.view.esproj": true,
+			"**/presentation.view.esproj.user": true,
+			"**/publish": true,
+			"**/publish.zip": true
+		},
+	}
+}
