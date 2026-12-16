@@ -1,5 +1,14 @@
 {
-	"name": "@despro/web-kit",
+	"name": "@despro-framework/web-kit",
+	"license": "MIT",
+	"description": "Shared web utilities, UI and auth helpers for Next.js projects",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Alireza-Gholiei/Despro.WebKit.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"version": "1.0.1",
 	"type": "module",
 	"sideEffects": false,
@@ -74,8 +83,6 @@
 		"js-cookie": "^3.0.5",
 		"server-only": "^0.0.1"
 	},
-	"description": "Shared web utilities, UI and auth helpers for Next.js projects",
-	"license": "UNLICENSED",
 	"devDependencies": {
 		"@types/js-cookie": "^3.0.6",
 		"@types/node": "^26.6.12",
