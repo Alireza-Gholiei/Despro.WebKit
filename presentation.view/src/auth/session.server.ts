@@ -6,7 +6,7 @@ export type RefreshedTokens = { AccessToken: string; RefreshToken: string; Expir
 
 const pending = new Map<string, Promise<RefreshedTokens | null>>();
 
-async function refresh(refreshToken: string): Promise<RefreshedTokens | null> {
+async function refresh(refreshToken: string, accessToken: string): Promise<RefreshedTokens | null> {
 	if (!getSsoUrl()) return null;
 	try {
 		const response = await fetch(getRefreshEndpoint(), {
@@ -15,7 +15,7 @@ async function refresh(refreshToken: string): Promise<RefreshedTokens | null> {
 			cache: "no-store",
 			redirect: "error",
 			signal: AbortSignal.timeout(8000),
-			body: JSON.stringify({ RefreshToken: refreshToken }),
+			body: JSON.stringify({ AccessToken: accessToken, RefreshToken: refreshToken }),
 		});
 		if (!response.ok) return null;
 		const body = await response.json();
@@ -32,10 +32,10 @@ async function refresh(refreshToken: string): Promise<RefreshedTokens | null> {
 }
 
 /** رفرش session با dedupe: چند درخواست هم‌زمان با یک refresh token فقط یک بار به SSO می‌روند */
-export function refreshSession(token: string): Promise<RefreshedTokens | null> {
+export function refreshSession(token: string, accessToken: string): Promise<RefreshedTokens | null> {
 	const running = pending.get(token);
 	if (running) return running;
-	const job = refresh(token).finally(() => pending.delete(token));
+	const job = refresh(token, accessToken).finally(() => pending.delete(token));
 	pending.set(token, job);
 	return job;
 }

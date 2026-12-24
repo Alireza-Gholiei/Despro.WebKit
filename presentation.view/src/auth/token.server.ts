@@ -1,7 +1,4 @@
-
 "use server";
-
-// فقط تابع async می‌تواند از این فایل export شود (محدودیت Next). مقدار SSO از env خوانده می‌شود، نه از StaticsUrl پروژه.
 
 import { cookies } from "next/headers";
 import {
@@ -20,10 +17,10 @@ export async function setServerTokens(
     refreshToken: string,
     refreshExpireDays: number = DEFAULT_REFRESH_EXPIRE_DAYS,
 ) {
-    const { exp, roleId } = getJwtExpiryAndRoleId(accessToken);
+    const { roleId } = getJwtExpiryAndRoleId(accessToken);
     const store = await cookies();
 
-    store.set(AUTH_COOKIES.access, accessToken, accessCookieOptions(exp));
+    store.set(AUTH_COOKIES.access, accessToken, accessCookieOptions(refreshExpireDays));
     store.set(
         AUTH_COOKIES.refresh,
         refreshToken,
@@ -57,14 +54,16 @@ export async function clearServerTokens(): Promise<void> {
     }
 }
 
-export async function getValidServerAccessToken(
-    refreshToken: string,
-): Promise<string | null> {
+export async function getValidServerAccessToken(refreshToken: string): Promise<string | null> {
     try {
+        const accessToken = await getServerAccessToken();
+        if (!accessToken) return null;
+
         const r = await fetch(getRefreshEndpoint(), {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ RefreshToken: refreshToken }),
+            // body: JSON.stringify({ RefreshToken: refreshToken }),
+            body: JSON.stringify({ AccessToken: accessToken, RefreshToken: refreshToken }),
             cache: "no-store",
             redirect: "error",
             signal: AbortSignal.timeout(8000),

@@ -1,5 +1,5 @@
 
-import { getUserDetail, getUserId } from "./jwt.service.js";
+import { getJwtExpiryAndRoleId, getUserDetail, getUserId } from "./jwt.service.js";
 import { AUTH_COOKIES, DEFAULT_REFRESH_EXPIRE_DAYS } from "./config.js";
 import { ClientTokenService } from "./token.client.js";
 import {
@@ -63,7 +63,10 @@ export class TokenService {
 
 	static async getValidAccessToken(): Promise<string | null> {
 		const accessToken = await this.getAccessToken();
-		if (accessToken) return accessToken;
+		if (accessToken) {
+			const { exp } = getJwtExpiryAndRoleId(accessToken);
+			if (exp && exp.getTime() - 30_000 > Date.now()) return accessToken;
+		}
 
 		if (isClient()) return await ClientTokenService.getValidAccessToken();
 

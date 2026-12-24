@@ -21,10 +21,16 @@ export function daysFromNow(days: number): Date {
     return d;
 }
 
-export const accessCookieOptions = (expires?: Date) => ({
+// export const accessCookieOptions = (expires?: Date) => ({
+//     ...base,
+//     httpOnly: false,
+//     expires,
+// });
+
+export const accessCookieOptions = (days?: number) => ({
     ...base,
     httpOnly: false,
-    expires,
+    expires: daysFromNow(safeDays(days)),
 });
 
 const safeDays = (days?: number) => (days && days > 0 ? days : DEFAULT_REFRESH_EXPIRE_DAYS);

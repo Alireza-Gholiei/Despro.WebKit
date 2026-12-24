@@ -20,9 +20,9 @@ export function setAuthCookies(
     refreshToken: string,
     refreshTokenExpireDays: number,
 ) {
-    const { exp, roleId } = getJwtExpiryAndRoleId(accessToken);
+    const { roleId } = getJwtExpiryAndRoleId(accessToken);
 
-    res.cookies.set(AUTH_COOKIES.access, accessToken, accessCookieOptions(exp));
+    res.cookies.set(AUTH_COOKIES.access, accessToken, accessCookieOptions(refreshTokenExpireDays));
     res.cookies.set(
         AUTH_COOKIES.refresh,
         refreshToken,
