@@ -5,6 +5,7 @@ export { default as CopyToClipboard } from "./copy/CopyToClipboard.js";
 export { default as ToastAndConfirm } from "./toast/ToastAndConfirm.client.js";
 export { default as PersianDatePicker } from "./datepicker/persian-date-picker.js";
 export { default as PersianDatePicker2 } from "./datepicker/persian-date-picker2.js";
+export { default as Uploader } from "./Uploader.js";
 export type { PersianDatePickerValue2 } from "./datepicker/persian-date-picker2.js";
 export { default as PersianTimePicker } from "./datepicker/persian-time-picker.js";
 export { Column } from "./GridUI/Column.js";
