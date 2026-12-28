@@ -5,8 +5,8 @@ export type ToastMessage = string | ReactNode;
 
 export interface ConfirmOptions {
 	message: ToastMessage;
-	onConfirm: () => void;
-	onCancel?: () => void;
+	onConfirm: () => void | Promise<void>;
+	onCancel?: () => void | Promise<void>;
 	ConfirmBtText?: string;
 	CancelBtText?: string;
 }
@@ -40,7 +40,7 @@ export function toast(message: ToastMessage, type: ToastType = "info") {
 
 /** ثبت پیاده‌سازی toast؛ تابع cleanup برمی‌گرداند */
 export function registerToast(fn: ToastImpl): () => void {
-	if (typeof window === "undefined") return () => {};
+	if (typeof window === "undefined") return () => { };
 
 	window.__TOAST_IMPL__ = fn;
 
@@ -54,7 +54,6 @@ export function registerToast(fn: ToastImpl): () => void {
 	};
 }
 
-/** نمایش دیالوگ تأیید؛ اگر <ToastAndConfirm /> mount نشده باشد از window.confirm استفاده می‌شود */
 export function showConfirm(options: ConfirmOptions) {
 	if (typeof window === "undefined") return;
 
@@ -64,12 +63,12 @@ export function showConfirm(options: ConfirmOptions) {
 	}
 
 	const text = typeof options.message === "string" ? options.message : "از این عملیات اطمینان دارید؟";
-	if (window.confirm(text)) options.onConfirm();
-	else options.onCancel?.();
+	if (window.confirm(text)) void options.onConfirm();
+	else void options.onCancel?.();
 }
 
 export function registerConfirm(fn: ConfirmImpl): () => void {
-	if (typeof window === "undefined") return () => {};
+	if (typeof window === "undefined") return () => { };
 
 	window.__CONFIRM_IMPL__ = fn;
 

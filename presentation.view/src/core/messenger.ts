@@ -14,8 +14,8 @@ export class Messenger {
 	}
 
 	static confirmMessage(
-		onConfirm: () => void,
-		onCancel?: () => void,
+		onConfirm: () => void | Promise<void>,
+		onCancel?: () => void | Promise<void>,
 		message = "از این عملیات اطمینان دارید؟",
 	) {
 		showConfirm({
@@ -26,4 +26,5 @@ export class Messenger {
 			CancelBtText: "انصراف",
 		});
 	}
+
 }
