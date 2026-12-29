@@ -294,6 +294,7 @@ export default function Uploader({
 						<div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:flex-row sm:items-center">
 							<div className="relative flex h-24 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 ring-1 ring-slate-100 sm:h-20 sm:w-24">
 								{previewUrl ? (
+									// eslint-disable-next-line @next/next/no-img-element
 									<img src={previewUrl} alt={value.name} className="h-full w-full object-cover" />
 								) : (
 									<div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100">
@@ -367,6 +368,7 @@ export default function Uploader({
 								onClick={(e) => e.stopPropagation()}
 							/>
 						) : (
+							// eslint-disable-next-line @next/next/no-img-element
 							<img
 								src={currentUrl}
 								alt="فایل فعلی"

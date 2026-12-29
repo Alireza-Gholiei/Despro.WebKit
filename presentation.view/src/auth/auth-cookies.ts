@@ -35,6 +35,8 @@ export function setAuthCookies(
             roleId,
             roleCookieOptions(refreshTokenExpireDays),
         );
+    } else {
+        res.cookies.set(AUTH_COOKIES.role, "", expiredCookieOptions);
     }
 }
 

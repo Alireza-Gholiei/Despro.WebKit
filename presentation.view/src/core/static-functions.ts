@@ -18,7 +18,7 @@ export class StaticFunctions {
 	 * برای ورودی فرم حتماً string بده تا چیزی از دست نرود.
 	 */
 	public static CheckMeliCode(input: string | number): boolean {
-		let code = typeof input === "number" ? String(input).padStart(10, "0") : String(input ?? "").trim();
+		const code = typeof input === "number" ? String(input).padStart(10, "0") : String(input ?? "").trim();
 
 		if (!/^\d{10}$/.test(code)) return false;
 		if (/^(\d)\1{9}$/.test(code) || code === "0123456789") return false;

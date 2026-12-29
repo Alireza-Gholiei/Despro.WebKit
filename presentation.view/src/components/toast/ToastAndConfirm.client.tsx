@@ -100,7 +100,7 @@ export default function ToastAndConfirmClient() {
 								<button
 									className="px-4 py-2 rounded-xl bg-gray-200 text-gray-700 text-sm"
 									onClick={() => {
-										confirm.onCancel?.();
+										void confirm.onCancel?.();
 										setConfirm(null);
 									}}
 								>
@@ -109,7 +109,7 @@ export default function ToastAndConfirmClient() {
 								<button
 									className="px-4 py-2 rounded-xl bg-blue-600 text-white text-sm"
 									onClick={() => {
-										confirm.onConfirm();
+										void confirm.onConfirm();
 										setConfirm(null);
 									}}
 								>

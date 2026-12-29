@@ -8,10 +8,9 @@ import { getJwtExpiryAndRoleId } from "./jwt.service.js";
 
 const EXPIRY_SKEW_MS = 30_000;
 
-type RefreshData = {
-	AccessToken: string;
-	RefreshToken: string;
-	ExpireRefreshToken: number;
+type RefreshResponse = {
+	IsSuccess?: boolean;
+	AccessToken?: string;
 	TokenExpire: boolean;
 };
 
@@ -72,20 +71,27 @@ export class ClientTokenService {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				cache: "no-store",
+				credentials: "same-origin",
 			});
 
-			if (res.status >= 500 || !res.ok) {
+			// 401 یعنی نشست منقضی شده و route handler کوکی‌ها را پاک کرده است
+			if (res.status === 401) {
+				await this.clearTokens();
 				return null;
 			}
 
-			const data: RefreshData | undefined = await res?.json();
+			if (!res.ok) {
+				return null;
+			}
+
+			const data: RefreshResponse | undefined = await res?.json();
 
 			if (data?.TokenExpire) {
 				await this.clearTokens();
 				return null;
 			}
 
-			if (!data?.AccessToken) {
+			if (!data?.IsSuccess || !data?.AccessToken) {
 				return null;
 			}
 
@@ -100,4 +106,3 @@ export class ClientTokenService {
 		return !!(await this.getValidAccessToken());
 	}
 }
-
